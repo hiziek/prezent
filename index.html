@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        font-family: sans-serif;
+        background: #fff0f6;
+    }
+
+    button {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        border: none;
+        border-radius: 20px;
+        color: white;
+        font-size: 5vw;
+        min-width: 180px;
+        min-height: 100px;
+    }
+
+    #b {
+        width: 70vw;
+        height: 28vh;
+        background: #ff4f8b;
+    }
+
+    #gift {
+        display: none;
+        width: 60vw;
+        height: 20vh;
+        background: #ffa200;
+    }
+
+    #result {
+        display: none;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90vw;
+        text-align: center;
+    }
+
+    #result h1 {
+        font-size: 7vw;
+        color: #ff2e6b;
+    }
+
+    #result img {
+        width: 80%;
+        max-width: 320px;
+        border-radius: 12px;
+    }
+</style>
+</head>
+
+<body>
+
+<button id="b">Kliknij mnie</button>
+
+<button id="gift">Prezent !!!</button>
+
+<div id="result">
+    <h1>Kocham Cię mega misia moja !!!!!</h1>
+    <img src="https://media1.tenor.com/m/SqWUSll-iiQAAAAC/cute.gif">
+</div>
+
+<script>
+let i = 0;
+const b = document.getElementById("b");
+const gift = document.getElementById("gift");
+const result = document.getElementById("result");
+
+function moveRandom(el) {
+    const maxX = window.innerWidth - el.offsetWidth - 10;
+    const maxY = window.innerHeight - el.offsetHeight - 10;
+
+    el.style.left = Math.random() * maxX + "px";
+    el.style.top = Math.random() * maxY + "px";
+}
+
+b.onclick = () => {
+    i++;
+    if (i < 3) {
+        moveRandom(b);
+    } else {
+        b.style.display = "none";
+        gift.style.display = "block";
+    }
+};
+
+gift.onclick = () => {
+    gift.style.display = "none";
+    result.style.display = "block";
+};
+</script>
+
+</body>
+</html>
